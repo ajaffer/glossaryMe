@@ -9,6 +9,9 @@ stats.html
 .DS_Store
 .idea
 
+# Safari native wrapper (Xcode project, not part of the WXT build)
+safari
+
 # Local docs (not published)
 CLAUDE.md
 idea.md
