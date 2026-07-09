@@ -1,8 +1,11 @@
 # GlossaryMe
 
 A browser extension for **Chrome and Firefox** that captures technical web pages you choose,
-extracts glossary terms with the Anthropic Claude API, and stores a personal, searchable
+extracts glossary terms with an LLM of your choice, and stores a personal, searchable
 glossary **entirely on your device**. No backend, no accounts, no sync.
+
+Choose your extraction provider in settings — **Anthropic (Claude)**, **OpenAI**, or a fully
+local **Ollama** model (no API key, nothing leaves your machine).
 
 Built with [WXT](https://wxt.dev) (Vite + React + TypeScript), producing both the Chrome
 (Manifest V3) and Firefox builds from a single source.
@@ -11,8 +14,9 @@ Built with [WXT](https://wxt.dev) (Vite + React + TypeScript), producing both th
 
 - **Capture pages you choose** — manually capture the current page, or allowlist a domain
   for automatic capture. A default blocklist keeps mail, banking, and social feeds out.
-- **AI term extraction** — sends cleaned page text to the Anthropic Messages API and gets
-  back terms with definitions, categories, aliases, and context quotes.
+- **AI term extraction** — sends cleaned page text to your chosen LLM (Anthropic, OpenAI, or
+  a local Ollama model) and gets back terms with definitions, categories, aliases, and
+  context quotes.
 - **Automatic dedupe** — the same term seen across multiple pages appears once, with a
   mention linking back to each source.
 - **Searchable side panel** — search, browse terms by category, view definitions and the
@@ -21,14 +25,19 @@ Built with [WXT](https://wxt.dev) (Vite + React + TypeScript), producing both th
   aren't re-surfaced on later captures.
 - **Export** — export your glossary as Markdown or JSON.
 - **Private by design** — full article text is never stored. Only URLs, titles, dates, and
-  short context quotes are kept, all in local IndexedDB. Your Anthropic API key stays in
-  local extension settings.
+  short context quotes are kept, all in local IndexedDB. Any API key stays in local extension
+  settings, and with Ollama nothing leaves your machine at all.
 
 ## Requirements
 
 - [Node.js](https://nodejs.org) 18+ and npm
-- An [Anthropic API key](https://console.anthropic.com/) (entered in the extension's
-  settings — it is stored locally and used to call the Messages API directly)
+- An LLM provider, one of:
+  - An [Anthropic API key](https://console.anthropic.com/), or
+  - An [OpenAI API key](https://platform.openai.com/), or
+  - A local [Ollama](https://ollama.com/) install (no API key required)
+
+  The key (if any) is entered in the extension's settings and stored locally; the extension
+  calls the provider directly.
 
 ## Getting started
 
@@ -54,8 +63,10 @@ npm run zip            # package a Chrome zip for distribution
 **Firefox** — go to `about:debugging#/runtime/this-firefox`, click *Load Temporary Add-on*,
 and select `.output/firefox/manifest.json` (or just run `npm run dev:firefox`).
 
-Once loaded, open the extension settings and paste in your Anthropic API key. The default
-model is `claude-sonnet-4-6` and can be changed in settings.
+Once loaded, open the extension settings and pick your LLM provider — Anthropic (default
+model `claude-sonnet-4-6`), OpenAI (`gpt-4o-mini`), or Ollama (`tinyllama` at
+`http://localhost:11434`). Enter the API key for your chosen provider (not needed for Ollama);
+the model is configurable per provider.
 
 ## Usage
 
@@ -82,7 +93,7 @@ The codebase follows a hexagonal (ports & adapters) design: a Chrome/DB/HTTP-agn
 - `src/domain/` — the core: entity models, port interfaces, and services
   (capture, term, settings, glossary). Depends only on port interfaces.
 - `src/adapters/` — port implementations: IndexedDB repositories, the settings store,
-  and the Anthropic term extractor.
+  and the term extractors (Anthropic, OpenAI, Ollama) behind a provider registry.
 - `src/transport/` — the CRUD message contract and the worker's message router.
 - `src/content/` — readable-DOM text extraction for the content script.
 - `src/ui/` — the React side panel and popup surfaces.
@@ -91,9 +102,10 @@ The codebase follows a hexagonal (ports & adapters) design: a Chrome/DB/HTTP-agn
 ## Privacy
 
 Full article text is **never persisted**. Only URLs, titles, dates, and short context
-quotes are stored, all in on-device IndexedDB. Page text is sent to Anthropic only for
-extraction, and nothing beyond the extracted terms and quotes is kept. Your API key never
-leaves your machine.
+quotes are stored, all in on-device IndexedDB. Page text is sent to your chosen LLM provider
+only for extraction, and nothing beyond the extracted terms and quotes is kept. Any API key
+stays local. If you use Ollama, extraction runs entirely on your own machine and no page data
+leaves your device.
 
 ## License
 
