@@ -1,11 +1,11 @@
 # GlossaryMe
 
-A Chrome (Manifest V3) browser extension that captures technical web pages you choose,
+A browser extension for **Chrome and Firefox** that captures technical web pages you choose,
 extracts glossary terms with the Anthropic Claude API, and stores a personal, searchable
 glossary **entirely on your device**. No backend, no accounts, no sync.
 
-Built with [WXT](https://wxt.dev) (Vite + React + TypeScript), producing both Chrome (MV3)
-and Firefox builds from a single source.
+Built with [WXT](https://wxt.dev) (Vite + React + TypeScript), producing both the Chrome
+(Manifest V3) and Firefox builds from a single source.
 
 ## Features
 
