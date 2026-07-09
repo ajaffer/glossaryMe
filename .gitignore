@@ -1,0 +1,16 @@
+node_modules
+.output
+.wxt
+dist
+*.zip
+stats.html
+
+# OS / editor
+.DS_Store
+.idea
+
+# Local docs (not published)
+CLAUDE.md
+idea.md
+plan.md
+SHARING.md
