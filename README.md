@@ -89,6 +89,7 @@ npm run test:watch
 
 The codebase follows a hexagonal (ports & adapters) design: a Chrome/DB/HTTP-agnostic
 **domain core** sits behind **ports**, with **adapters** wired in a single composition root.
+See **[ARCHITECTURE.md](ARCHITECTURE.md)** for component and capture-pipeline diagrams.
 
 - `src/domain/` — the core: entity models, port interfaces, and services
   (capture, term, settings, glossary). Depends only on port interfaces.
